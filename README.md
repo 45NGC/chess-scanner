@@ -6,12 +6,12 @@ Flutter client for **BoardSnap**, targeting Android, iOS and web. Take a photo o
 Android/iOS or import a screenshot
 or phone photograph of a virtual chessboard, select its mode and orientation,
 recognize it through the Python server, review/edit every square and copy the
-piece-placement field. English and Spanish UI are included.
+piece-placement field or a validated full FEN. English and Spanish UI are included.
 
 Recognition requires a reachable BoardSnap server and uploads the selected image
 only when you press Recognize. Phone recognition remains experimental. Physical
-3D boards, printed diagrams, offline recognition, live camera scanning and full
-FEN metadata/export are outside this implementation. No model is bundled.
+3D boards, printed diagrams, offline recognition and live camera scanning are
+outside this implementation. No model is bundled.
 
 ## Try locally
 
@@ -30,8 +30,11 @@ flutter run -d chrome --web-hostname 127.0.0.1 --web-port 8080 --dart-define=BOA
 
 Choose image → select screenshot or phone photo → choose White/Black at the bottom
 → Recognize → review. The resulting board is always displayed with White at the
-bottom. Tap any square to change its piece. Copy exports only piece placement,
-not a full FEN. A failed recognition preserves the previous reviewed position.
+bottom. Tap any square to change its piece. Select whose turn it is and review
+castling, en passant and counters. **Copy full FEN** is enabled only after the
+position passes the checks. The separate placement-copy action remains available.
+A failed recognition preserves the previous reviewed position and its metadata.
+See [position review](docs/en/POSITION_REVIEW.md) for defaults and validation limits.
 
 The base URL must omit `/v1/recognize`. A missing URL produces a configuration
 error. For an Android emulator on this machine, use `http://10.0.2.2:8000` in debug.
@@ -101,10 +104,11 @@ end-to-end networking must still be tested on Android/iOS and a real browser.
 - `lib/app/`: bootstrap, theme, locale settings, ARB sources/generated translations.
 - `lib/features/home/`: entry point.
 - `lib/features/scan/data/`: HTTP adapter.
-- `lib/features/scan/domain/`: canonical piece placement.
+- `lib/features/scan/domain/`: canonical placement, reviewed position and FEN validation.
 - `lib/features/scan/presentation/`: import, preview, recognition and review.
 - `test/`: client, widget and opt-in real-service checks.
 
 Documentation: [architecture](docs/en/ARCHITECTURE.md),
-[HTTP contract](docs/en/MODEL_CONTRACT.md), [roadmap](docs/en/ROADMAP.md).
+[HTTP contract](docs/en/MODEL_CONTRACT.md), [position review](docs/en/POSITION_REVIEW.md),
+[roadmap](docs/en/ROADMAP.md).
 Edit ARB files and run `flutter gen-l10n`; do not edit generated translations.

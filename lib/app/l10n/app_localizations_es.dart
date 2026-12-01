@@ -24,7 +24,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeDevelopmentStatus =>
-      'Ya puedes hacer fotos en Android/iOS, importar imágenes y revisar las piezas. El escaneo en directo, el FEN completo y los diagramas impresos siguen pendientes.';
+      'Ya puedes hacer fotos en Android/iOS, importar imágenes, revisar la posición y exportar el FEN completo. El análisis con Stockfish, el escaneo en directo y los diagramas impresos siguen pendientes.';
 
   @override
   String get homeCameraAction => 'Hacer una foto';
@@ -142,4 +142,115 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scanCameraUnavailable =>
       'Puedes hacer fotos desde la app Android o iOS si el dispositivo tiene cámara. También puedes elegir una imagen guardada.';
+
+  @override
+  String get positionDetails => 'Datos de la posición';
+
+  @override
+  String get positionMetadataHelp =>
+      'Indica quién mueve y revisa los datos de la partida. Estos valores no se pueden deducir de la imagen.';
+
+  @override
+  String get positionTurn => 'Quién mueve';
+
+  @override
+  String get positionChooseTurn => 'Selecciona blancas o negras';
+
+  @override
+  String get positionWhite => 'Blancas';
+
+  @override
+  String get positionBlack => 'Negras';
+
+  @override
+  String get positionCastling => 'Derechos de enroque';
+
+  @override
+  String get positionCastlingHelp =>
+      'Activa solo los derechos que sepas que se conservan: el rey y esa torre no deben haberse movido nunca. Las piezas en medio o el jaque no eliminan el derecho. Por defecto: ninguno.';
+
+  @override
+  String get positionWhiteKingSide => 'Blancas · corto (O-O)';
+
+  @override
+  String get positionWhiteQueenSide => 'Blancas · largo (O-O-O)';
+
+  @override
+  String get positionBlackKingSide => 'Negras · corto (O-O)';
+
+  @override
+  String get positionBlackQueenSide => 'Negras · largo (O-O-O)';
+
+  @override
+  String get positionEnPassant => 'Casilla de captura al paso';
+
+  @override
+  String get positionNone => 'Ninguna';
+
+  @override
+  String get positionEnPassantHelp =>
+      'Elige una casilla solo si la última jugada fue un avance de peón de dos casillas. El FEN registra la casilla intermedia, aunque no sea posible capturar. Deja Ninguna si lo desconoces.';
+
+  @override
+  String get positionHalfmove => 'Medias jugadas sin peón ni captura (0–9999)';
+
+  @override
+  String get positionFullmove => 'Número de jugada (1–9999)';
+
+  @override
+  String get positionCountersHelp =>
+      'Valores iniciales: 0 medias jugadas y jugada 1. Cámbialos si los conoces; afectan a las reglas de tablas. Tras mover un peón o capturar, el contador de medias jugadas es 0.';
+
+  @override
+  String get positionValid =>
+      'La posición supera las comprobaciones para analizar.';
+
+  @override
+  String get positionCopyFen => 'Copiar FEN completo';
+
+  @override
+  String get positionCopied => 'FEN completo copiado';
+
+  @override
+  String get positionPlacementError =>
+      'El tablero debe tener 64 casillas válidas.';
+
+  @override
+  String get positionTurnError => 'Indica quién mueve.';
+
+  @override
+  String get positionKingsError =>
+      'Debe haber exactamente un rey de cada color.';
+
+  @override
+  String get positionAdjacentKingsError =>
+      'Los reyes no pueden estar en casillas contiguas.';
+
+  @override
+  String get positionPawnRanksError =>
+      'No puede haber peones en las filas 1 u 8. Corrige la pieza o su casilla.';
+
+  @override
+  String get positionMaterialError =>
+      'Hay demasiadas piezas o peones, o más promociones de las que permiten los peones ausentes.';
+
+  @override
+  String get positionCastlingError =>
+      'Un derecho de enroque seleccionado requiere al rey y su torre en sus casillas originales.';
+
+  @override
+  String get positionEnPassantError =>
+      'La casilla al paso debe corresponder a un avance legal previo de peón de dos casillas, con el contador de medias jugadas en 0.';
+
+  @override
+  String get positionCountersError =>
+      'Introduce un contador de medias jugadas entre 0 y 9999 y un número de jugada entre 1 y 9999.';
+
+  @override
+  String get positionOppositeCheckError =>
+      'El bando que acaba de mover no puede tener a su rey en jaque. Revisa las piezas y quién mueve.';
+
+  @override
+  String get positionImpossibleCheckError =>
+      'Tres o más piezas no pueden dar jaque a la vez. Revisa las piezas.';
 }

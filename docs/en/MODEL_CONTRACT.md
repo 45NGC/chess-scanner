@@ -26,8 +26,10 @@ requests preserve the reviewed board. No confidence or alternative positions are
 returned. Only an explicit Recognize action uploads an image.
 
 The review board always shows White at the bottom. Every square is editable.
-Copy exports only piece placement; turn, castling, en passant and counters are
-still pending app features and are never inferred from the image.
+The app collects turn, castling, en passant and counters locally, validates the
+reviewed position and exports a six-field FEN. These values are never inferred
+from the image or sent back to BoardSnap. Placement copy remains a separate action.
+See [position review](POSITION_REVIEW.md) for validation and defaults.
 
 The service URL is a build-time `--dart-define=BOARDSNAP_URL=...` base URL without
 `/v1/recognize`. HTTPS is required outside debug builds. Web deployments need a

@@ -6,6 +6,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../data/boardsnap_client.dart';
 import '../data/scan_image_picker.dart';
 import '../domain/piece_placement.dart';
+import 'position_review_form.dart';
 
 class ScanPage extends StatefulWidget {
     const ScanPage({
@@ -32,6 +33,7 @@ class _ScanPageState extends State<ScanPage> {
     ScanInputType? _inputType;
     BoardOrientation _orientation = BoardOrientation.whiteBottom;
     List<String>? _squares;
+    int _reviewVersion = 0;
     String? _error;
     bool _busy = true;
     static const _glyphs = {
@@ -173,7 +175,13 @@ class _ScanPageState extends State<ScanPage> {
                 inputType: inputType,
                 orientation: _orientation,
             );
-            if (mounted) setState(() => _squares = decodePiecePlacement(placement));
+            if (mounted) {
+                setState(() {
+                    _squares = decodePiecePlacement(placement);
+                    _reviewVersion++;
+                }
+                );
+            }
         }
         on BoardSnapException catch (error) {
             if (mounted) setState(() => _error = error.code);
@@ -407,6 +415,11 @@ class _ScanPageState extends State<ScanPage> {
                                         },
                                         icon: const Icon(Icons.copy),
                                         label: Text(l.scanCopy),
+                                    ),
+                                    PositionReviewForm(
+                                        key: ValueKey(_reviewVersion),
+                                        squares: _squares!,
+                                        busy: _busy,
                                     ),
                                 ],
                             ],

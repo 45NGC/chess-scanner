@@ -24,7 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDevelopmentStatus =>
-      'Photo capture on Android/iOS, image import and piece review are available. Live scanning, complete FEN export and printed diagrams are not available yet.';
+      'Photo capture on Android/iOS, image import, position review and full FEN export are available. Stockfish analysis, live scanning and printed diagrams are still pending.';
 
   @override
   String get homeCameraAction => 'Take a photo';
@@ -141,4 +141,113 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanCameraUnavailable =>
       'Taking photos is available in the Android and iOS app when a camera is available. You can choose an existing image instead.';
+
+  @override
+  String get positionDetails => 'Position details';
+
+  @override
+  String get positionMetadataHelp =>
+      'Select whose turn it is and review the game data. These values cannot be determined from the image.';
+
+  @override
+  String get positionTurn => 'Side to move';
+
+  @override
+  String get positionChooseTurn => 'Select White or Black';
+
+  @override
+  String get positionWhite => 'White';
+
+  @override
+  String get positionBlack => 'Black';
+
+  @override
+  String get positionCastling => 'Castling rights';
+
+  @override
+  String get positionCastlingHelp =>
+      'Enable only rights you know still exist: the king and that rook must never have moved. Blocked squares or check do not remove a right. Default: none.';
+
+  @override
+  String get positionWhiteKingSide => 'White · kingside (O-O)';
+
+  @override
+  String get positionWhiteQueenSide => 'White · queenside (O-O-O)';
+
+  @override
+  String get positionBlackKingSide => 'Black · kingside (O-O)';
+
+  @override
+  String get positionBlackQueenSide => 'Black · queenside (O-O-O)';
+
+  @override
+  String get positionEnPassant => 'En passant target square';
+
+  @override
+  String get positionNone => 'None';
+
+  @override
+  String get positionEnPassantHelp =>
+      'Choose a target only if the last move was a two-square pawn advance. FEN records the square passed over, even if no capture is possible. Leave None if unknown.';
+
+  @override
+  String get positionHalfmove => 'Halfmove clock (0–9999)';
+
+  @override
+  String get positionFullmove => 'Fullmove number (1–9999)';
+
+  @override
+  String get positionCountersHelp =>
+      'Defaults: 0 halfmoves and move 1. Change them if known; they affect draw rules. After a pawn move or capture, the halfmove clock is 0.';
+
+  @override
+  String get positionValid => 'Position passes the analysis checks.';
+
+  @override
+  String get positionCopyFen => 'Copy full FEN';
+
+  @override
+  String get positionCopied => 'Full FEN copied';
+
+  @override
+  String get positionPlacementError => 'The board must have 64 valid squares.';
+
+  @override
+  String get positionTurnError => 'Select whose turn it is.';
+
+  @override
+  String get positionKingsError =>
+      'There must be exactly one king of each color.';
+
+  @override
+  String get positionAdjacentKingsError =>
+      'The kings cannot be on adjacent squares.';
+
+  @override
+  String get positionPawnRanksError =>
+      'Pawns cannot be on rank 1 or 8. Correct the piece or its square.';
+
+  @override
+  String get positionMaterialError =>
+      'Too many pieces or pawns, or more promotions than missing pawns allow.';
+
+  @override
+  String get positionCastlingError =>
+      'A selected castling right requires its king and rook on their original squares.';
+
+  @override
+  String get positionEnPassantError =>
+      'The en passant target must match a legal preceding double pawn push, with a halfmove clock of 0.';
+
+  @override
+  String get positionCountersError =>
+      'Enter a halfmove clock from 0 to 9999 and a move number from 1 to 9999.';
+
+  @override
+  String get positionOppositeCheckError =>
+      'The side that just moved cannot have its king in check. Check the pieces and whose turn it is.';
+
+  @override
+  String get positionImpossibleCheckError =>
+      'Three or more pieces cannot give check at the same time. Review the pieces.';
 }

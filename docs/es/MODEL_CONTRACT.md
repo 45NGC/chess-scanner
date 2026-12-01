@@ -24,8 +24,11 @@ conservan la posición revisada. Solo pulsar Reconocer envía la imagen; no se
 solicitan puntuaciones de confianza ni posiciones alternativas.
 
 La revisión muestra siempre blancas abajo y permite cambiar cualquier casilla.
-Copiar exporta solo la colocación; turno, enroques, captura al paso y contadores
-son futuras funciones de la app y no se deducen de la imagen.
+La app recoge localmente turno, enroques, captura al paso y contadores, valida
+la posición y exporta un FEN de seis campos. No deduce esos datos de la imagen ni
+los envía a BoardSnap. La copia de colocación sigue siendo una acción separada.
+Consulta [revisión de la posición](POSITION_REVIEW.md) para ver valores iniciales
+y comprobaciones.
 
 La URL base se fija con `--dart-define=BOARDSNAP_URL=...`, sin `/v1/recognize`.
 HTTPS es obligatorio fuera de debug. Web necesita certificado de confianza y

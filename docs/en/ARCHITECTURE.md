@@ -8,7 +8,9 @@ features/scan/
   data/scan_image_picker.dart      native camera/gallery, Android source recovery
   data/boardsnap_client.dart       multipart HTTP, deadlines, errors, validation
   domain/piece_placement.dart      canonical placement decoding/encoding
+  domain/reviewed_position.dart    standard-chess draft, checks and six-field FEN
   presentation/scan_page.dart      picker, preview, mode/view controls, review
+  presentation/position_review_form.dart  local metadata, feedback, full FEN copy
 ```
 
 Image selection uses image_picker/XFile bytes on Android, iOS and web. Android
@@ -20,7 +22,10 @@ BoardSnap owns detection, perspective correction, segmentation, orientation and
 classification. The app owns mode/view selection, user corrections and export.
 No models, per-square confidence, local recognition or reference-piece labeling
 are part of this integration. The review board uses canonical a8-to-h1 order.
-Still-photo capture is implemented on Android/iOS; full FEN metadata and
+Still-photo capture is implemented on Android/iOS. The local review form collects
+FEN metadata and uses the domain validator before exporting. The `chess` package
+supplies attack detection and legal moves on native and web; the domain adds
+explicit material, castling and en passant checks. Stockfish analysis and
 continuous live scanning remain future work. Camera images default to photo
 mode and are previewed before any explicit upload.
 

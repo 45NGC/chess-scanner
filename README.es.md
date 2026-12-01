@@ -6,12 +6,12 @@ Cliente Flutter de **BoardSnap** para Android, iOS y web. Permite hacer una foto
 en Android/iOS o importar una
 captura o fotografía de un tablero virtual, indicar modo y orientación, reconocer
 la posición en el servidor Python, corregir cualquier casilla y copiar la
-colocación de piezas. Incluye interfaz en inglés y español.
+colocación de piezas o el FEN completo validado. Incluye interfaz en inglés y español.
 
 Necesita conexión con BoardSnap. Solo se sube la imagen al pulsar Reconocer.
 El reconocimiento fotográfico sigue siendo experimental. No incluye tableros
-físicos 3D, diagramas impresos, reconocimiento sin conexión, cámara en directo ni
-exportación de FEN completo. No contiene pesos del modelo.
+físicos 3D, diagramas impresos, reconocimiento sin conexión ni cámara en directo.
+No contiene pesos del modelo.
 
 ## Probar en local
 
@@ -30,7 +30,11 @@ flutter run -d chrome --web-hostname 127.0.0.1 --web-port 8080 --dart-define=BOA
 
 Elegir imagen → indicar captura/fotografía → blancas/negras abajo → Reconocer →
 revisar. El resultado se muestra siempre con blancas abajo. Toca una casilla para
-cambiar la pieza. Copiar devuelve únicamente colocación, no un FEN completo.
+cambiar la pieza. Indica quién mueve y revisa enroques, captura al paso y
+contadores. **Copiar FEN completo** se activa cuando la posición supera las
+comprobaciones. También se conserva la copia separada de colocación. Consulta
+[revisión de la posición](docs/es/POSITION_REVIEW.md) para conocer valores iniciales
+y límites de la validación.
 Si un nuevo intento falla, se conserva la posición revisada.
 
 La URL base no debe incluir `/v1/recognize`. Si falta, se muestra un error de
@@ -102,7 +106,7 @@ Android/iOS y navegador real.
 - `lib/app/`: inicio, tema, idioma y traducciones ARB/Dart generadas.
 - `lib/features/home/`: entrada al flujo.
 - `lib/features/scan/data/`: cliente HTTP.
-- `lib/features/scan/domain/`: colocación canónica.
+- `lib/features/scan/domain/`: colocación canónica, posición revisada y validación del FEN.
 - `lib/features/scan/presentation/`: importación, opciones y revisión.
 - `test/`: pruebas del cliente, widgets y servicio real opcional.
 

@@ -1,12 +1,13 @@
 # Roadmap
 
 Implemented: English/Spanish shell, Android/iOS still-photo capture, image import, BoardSnap HTTP recognition,
-explicit screenshot/photo mode and orientation, editable position and placement copy.
+explicit screenshot/photo mode and orientation, editable position, local game metadata,
+position validation and full FEN/placement copy.
 
 Next:
 1. Test real images on Android, iOS and web against the configured backend.
 2. Deploy BoardSnap with HTTPS, CORS, access controls and capacity limits.
-3. Complete the board editor/FEN metadata workflow and integrate Stockfish analysis.
+3. Add a legal-move analysis board and integrate Stockfish using the validated full FEN.
 4. Add history, export/analysis integration and UX improvements as needed.
 5. Revisit offline inference and printed diagrams as separate future work.
 

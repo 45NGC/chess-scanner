@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDevelopmentStatus.
   ///
   /// In en, this message translates to:
-  /// **'Photo capture on Android/iOS, image import and piece review are available. Live scanning, complete FEN export and printed diagrams are not available yet.'**
+  /// **'Photo capture on Android/iOS, image import, position review and full FEN export are available. Stockfish analysis, live scanning and printed diagrams are still pending.'**
   String get homeDevelopmentStatus;
 
   /// No description provided for @homeCameraAction.
@@ -331,6 +331,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Taking photos is available in the Android and iOS app when a camera is available. You can choose an existing image instead.'**
   String get scanCameraUnavailable;
+
+  /// No description provided for @positionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Position details'**
+  String get positionDetails;
+
+  /// No description provided for @positionMetadataHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Select whose turn it is and review the game data. These values cannot be determined from the image.'**
+  String get positionMetadataHelp;
+
+  /// No description provided for @positionTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Side to move'**
+  String get positionTurn;
+
+  /// No description provided for @positionChooseTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Select White or Black'**
+  String get positionChooseTurn;
+
+  /// No description provided for @positionWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get positionWhite;
+
+  /// No description provided for @positionBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get positionBlack;
+
+  /// No description provided for @positionCastling.
+  ///
+  /// In en, this message translates to:
+  /// **'Castling rights'**
+  String get positionCastling;
+
+  /// No description provided for @positionCastlingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable only rights you know still exist: the king and that rook must never have moved. Blocked squares or check do not remove a right. Default: none.'**
+  String get positionCastlingHelp;
+
+  /// No description provided for @positionWhiteKingSide.
+  ///
+  /// In en, this message translates to:
+  /// **'White · kingside (O-O)'**
+  String get positionWhiteKingSide;
+
+  /// No description provided for @positionWhiteQueenSide.
+  ///
+  /// In en, this message translates to:
+  /// **'White · queenside (O-O-O)'**
+  String get positionWhiteQueenSide;
+
+  /// No description provided for @positionBlackKingSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Black · kingside (O-O)'**
+  String get positionBlackKingSide;
+
+  /// No description provided for @positionBlackQueenSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Black · queenside (O-O-O)'**
+  String get positionBlackQueenSide;
+
+  /// No description provided for @positionEnPassant.
+  ///
+  /// In en, this message translates to:
+  /// **'En passant target square'**
+  String get positionEnPassant;
+
+  /// No description provided for @positionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get positionNone;
+
+  /// No description provided for @positionEnPassantHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a target only if the last move was a two-square pawn advance. FEN records the square passed over, even if no capture is possible. Leave None if unknown.'**
+  String get positionEnPassantHelp;
+
+  /// No description provided for @positionHalfmove.
+  ///
+  /// In en, this message translates to:
+  /// **'Halfmove clock (0–9999)'**
+  String get positionHalfmove;
+
+  /// No description provided for @positionFullmove.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullmove number (1–9999)'**
+  String get positionFullmove;
+
+  /// No description provided for @positionCountersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Defaults: 0 halfmoves and move 1. Change them if known; they affect draw rules. After a pawn move or capture, the halfmove clock is 0.'**
+  String get positionCountersHelp;
+
+  /// No description provided for @positionValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Position passes the analysis checks.'**
+  String get positionValid;
+
+  /// No description provided for @positionCopyFen.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy full FEN'**
+  String get positionCopyFen;
+
+  /// No description provided for @positionCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Full FEN copied'**
+  String get positionCopied;
+
+  /// No description provided for @positionPlacementError.
+  ///
+  /// In en, this message translates to:
+  /// **'The board must have 64 valid squares.'**
+  String get positionPlacementError;
+
+  /// No description provided for @positionTurnError.
+  ///
+  /// In en, this message translates to:
+  /// **'Select whose turn it is.'**
+  String get positionTurnError;
+
+  /// No description provided for @positionKingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'There must be exactly one king of each color.'**
+  String get positionKingsError;
+
+  /// No description provided for @positionAdjacentKingsError.
+  ///
+  /// In en, this message translates to:
+  /// **'The kings cannot be on adjacent squares.'**
+  String get positionAdjacentKingsError;
+
+  /// No description provided for @positionPawnRanksError.
+  ///
+  /// In en, this message translates to:
+  /// **'Pawns cannot be on rank 1 or 8. Correct the piece or its square.'**
+  String get positionPawnRanksError;
+
+  /// No description provided for @positionMaterialError.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many pieces or pawns, or more promotions than missing pawns allow.'**
+  String get positionMaterialError;
+
+  /// No description provided for @positionCastlingError.
+  ///
+  /// In en, this message translates to:
+  /// **'A selected castling right requires its king and rook on their original squares.'**
+  String get positionCastlingError;
+
+  /// No description provided for @positionEnPassantError.
+  ///
+  /// In en, this message translates to:
+  /// **'The en passant target must match a legal preceding double pawn push, with a halfmove clock of 0.'**
+  String get positionEnPassantError;
+
+  /// No description provided for @positionCountersError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a halfmove clock from 0 to 9999 and a move number from 1 to 9999.'**
+  String get positionCountersError;
+
+  /// No description provided for @positionOppositeCheckError.
+  ///
+  /// In en, this message translates to:
+  /// **'The side that just moved cannot have its king in check. Check the pieces and whose turn it is.'**
+  String get positionOppositeCheckError;
+
+  /// No description provided for @positionImpossibleCheckError.
+  ///
+  /// In en, this message translates to:
+  /// **'Three or more pieces cannot give check at the same time. Review the pieces.'**
+  String get positionImpossibleCheckError;
 }
 
 class _AppLocalizationsDelegate
