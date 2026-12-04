@@ -24,7 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDevelopmentStatus =>
-      'Photo capture on Android/iOS, image import, position review and full FEN export are available. Stockfish analysis, live scanning and printed diagrams are still pending.';
+      'Photo capture on Android/iOS, image import, position review, full FEN export and a legal-move analysis board are available. Stockfish evaluation, live scanning and printed diagrams are still pending.';
 
   @override
   String get homeCameraAction => 'Take a photo';
@@ -250,4 +250,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get positionImpossibleCheckError =>
       'Three or more pieces cannot give check at the same time. Review the pieces.';
+
+  @override
+  String get analysisOpen => 'Open analysis board';
+
+  @override
+  String get analysisTitle => 'Position analysis';
+
+  @override
+  String get analysisHelp =>
+      'White is at the bottom. Tap a piece, then a marked square to make a legal move.';
+
+  @override
+  String get analysisWhiteToMove => 'White to move';
+
+  @override
+  String get analysisBlackToMove => 'Black to move';
+
+  @override
+  String get analysisCheck => 'Check';
+
+  @override
+  String get analysisCheckmate => 'Checkmate';
+
+  @override
+  String get analysisStalemate => 'Stalemate';
+
+  @override
+  String get analysisOriginal => 'Return to original position';
+
+  @override
+  String get analysisBack => 'Previous move';
+
+  @override
+  String get analysisForward => 'Next move';
+
+  @override
+  String get analysisEnd => 'Go to the last move';
+
+  @override
+  String get analysisHistory => 'Moves';
+
+  @override
+  String get analysisNoMoves => 'No moves yet.';
+
+  @override
+  String get analysisBranchHelp =>
+      'Playing a move after going back replaces the following moves. Returning to the original position keeps the line available to replay.';
+
+  @override
+  String get analysisPromotion => 'Choose a promotion piece';
+
+  @override
+  String get analysisQueen => 'Queen';
+
+  @override
+  String get analysisRook => 'Rook';
+
+  @override
+  String get analysisBishop => 'Bishop';
+
+  @override
+  String get analysisKnight => 'Knight';
+
+  @override
+  String get analysisCancel => 'Cancel';
 }

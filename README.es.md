@@ -6,7 +6,9 @@ Cliente Flutter de **BoardSnap** para Android, iOS y web. Permite hacer una foto
 en Android/iOS o importar una
 captura o fotografía de un tablero virtual, indicar modo y orientación, reconocer
 la posición en el servidor Python, corregir cualquier casilla y copiar la
-colocación de piezas o el FEN completo validado. Incluye interfaz en inglés y español.
+colocación de piezas o el FEN completo validado. Abre la posición revisada en un
+tablero de análisis para jugar movimientos legales y recorrer las jugadas. Incluye
+interfaz en inglés y español.
 
 Necesita conexión con BoardSnap. Solo se sube la imagen al pulsar Reconocer.
 El reconocimiento fotográfico sigue siendo experimental. No incluye tableros
@@ -36,6 +38,13 @@ comprobaciones. También se conserva la copia separada de colocación. Consulta
 [revisión de la posición](docs/es/POSITION_REVIEW.md) para conocer valores iniciales
 y límites de la validación.
 Si un nuevo intento falla, se conserva la posición revisada.
+
+Pulsa **Abrir tablero de análisis**, toca una pieza y un destino marcado, y usa
+Anterior/Siguiente o la lista de jugadas para navegar. **Volver a la posición
+original** restaura el FEN revisado completo y conserva la línea. Jugar desde atrás
+sustituye las jugadas posteriores. El análisis es local y no modifica la revisión.
+Consulta [tablero de análisis](docs/es/ANALYSIS_BOARD.md). La evaluación con
+Stockfish queda pendiente.
 
 La URL base no debe incluir `/v1/recognize`. Si falta, se muestra un error de
 configuración. En el emulador Android usa `http://10.0.2.2:8000` en debug. En un
@@ -108,6 +117,8 @@ Android/iOS y navegador real.
 - `lib/features/scan/data/`: cliente HTTP.
 - `lib/features/scan/domain/`: colocación canónica, posición revisada y validación del FEN.
 - `lib/features/scan/presentation/`: importación, opciones y revisión.
+- `lib/features/analysis/`: movimientos legales, línea y pantalla de análisis.
+- `lib/shared/presentation/`: tablero compartido con la revisión de piezas.
 - `test/`: pruebas del cliente, widgets y servicio real opcional.
 
 Documentación: [arquitectura](docs/es/ARCHITECTURE.md),

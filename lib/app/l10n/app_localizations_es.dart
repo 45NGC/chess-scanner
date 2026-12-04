@@ -24,7 +24,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeDevelopmentStatus =>
-      'Ya puedes hacer fotos en Android/iOS, importar imágenes, revisar la posición y exportar el FEN completo. El análisis con Stockfish, el escaneo en directo y los diagramas impresos siguen pendientes.';
+      'Ya puedes hacer fotos en Android/iOS, importar imágenes, revisar la posición, exportar el FEN y analizar jugadas legales en el tablero. La evaluación con Stockfish, el escaneo en directo y los diagramas impresos siguen pendientes.';
 
   @override
   String get homeCameraAction => 'Hacer una foto';
@@ -253,4 +253,69 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get positionImpossibleCheckError =>
       'Tres o más piezas no pueden dar jaque a la vez. Revisa las piezas.';
+
+  @override
+  String get analysisOpen => 'Abrir tablero de análisis';
+
+  @override
+  String get analysisTitle => 'Análisis de la posición';
+
+  @override
+  String get analysisHelp =>
+      'Las blancas están abajo. Toca una pieza y después una casilla marcada para realizar un movimiento legal.';
+
+  @override
+  String get analysisWhiteToMove => 'Mueven blancas';
+
+  @override
+  String get analysisBlackToMove => 'Mueven negras';
+
+  @override
+  String get analysisCheck => 'Jaque';
+
+  @override
+  String get analysisCheckmate => 'Jaque mate';
+
+  @override
+  String get analysisStalemate => 'Ahogado';
+
+  @override
+  String get analysisOriginal => 'Volver a la posición original';
+
+  @override
+  String get analysisBack => 'Jugada anterior';
+
+  @override
+  String get analysisForward => 'Jugada siguiente';
+
+  @override
+  String get analysisEnd => 'Ir a la última jugada';
+
+  @override
+  String get analysisHistory => 'Jugadas';
+
+  @override
+  String get analysisNoMoves => 'Todavía no hay jugadas.';
+
+  @override
+  String get analysisBranchHelp =>
+      'Jugar una continuación tras retroceder sustituye las jugadas posteriores. Volver a la posición original conserva la línea para recorrerla de nuevo.';
+
+  @override
+  String get analysisPromotion => 'Elige la pieza de promoción';
+
+  @override
+  String get analysisQueen => 'Dama';
+
+  @override
+  String get analysisRook => 'Torre';
+
+  @override
+  String get analysisBishop => 'Alfil';
+
+  @override
+  String get analysisKnight => 'Caballo';
+
+  @override
+  String get analysisCancel => 'Cancelar';
 }

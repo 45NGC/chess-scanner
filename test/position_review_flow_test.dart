@@ -76,6 +76,7 @@ void main() {
         expect(find.text('Select whose turn it is.'), findsOneWidget);
         expect(find.byKey(const Key('full-fen')), findsNothing);
         expect(tester.widget<FilledButton>(find.byKey(const Key('copy-fen'))).onPressed, isNull);
+        expect(tester.widget<FilledButton>(find.byKey(const Key('open-analysis'))).onPressed, isNull);
         await select(tester, find.byKey(const Key('position-turn')), 'White');
         for (final right in CastlingRight.values) {
             await tapVisible(tester, find.byKey(ValueKey('castling-${right.fen}')));
@@ -101,6 +102,7 @@ void main() {
         expect(find.textContaining('must match a legal preceding double pawn push'), findsOneWidget);
         expect(find.byKey(const Key('full-fen')), findsNothing);
         expect(tester.widget<FilledButton>(find.byKey(const Key('copy-fen'))).onPressed, isNull);
+        expect(tester.widget<FilledButton>(find.byKey(const Key('open-analysis'))).onPressed, isNull);
         await tester.enterText(find.byKey(const Key('position-halfmove')), '0');
         await tester.enterText(find.byKey(const Key('position-fullmove')), '0');
         await tester.pumpAndSettle();
@@ -133,6 +135,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.textContaining('There must be exactly one king of each color.'), findsOneWidget);
         expect(tester.widget<FilledButton>(find.byKey(const Key('copy-fen'))).onPressed, isNull);
+        expect(tester.widget<FilledButton>(find.byKey(const Key('open-analysis'))).onPressed, isNull);
     });
 
     testWidgets('failed retry retains metadata; successful retry and new image reset it', (tester) async {
@@ -178,6 +181,7 @@ void main() {
         expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('castling-K'))).onChanged, isNull);
         expect(tester.widget<TextFormField>(find.byKey(const Key('position-halfmove'))).enabled, isFalse);
         expect(tester.widget<FilledButton>(find.byKey(const Key('copy-fen'))).onPressed, isNull);
+        expect(tester.widget<FilledButton>(find.byKey(const Key('open-analysis'))).onPressed, isNull);
         response.complete(http.Response('{"piecePlacement":"$placement"}', 200));
         await tester.pumpAndSettle();
     });

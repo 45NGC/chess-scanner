@@ -37,8 +37,11 @@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 
 **Copiar FEN completo** exporta los seis campos solo si la validación pasa. La acción
 separada **Copiar colocación de piezas** conserva el primer campo revisado, incluso
-mientras corriges una posición inválida. El botón para abrir Stockfish queda para
-la siguiente integración; el FEN validado ya está preparado para ella.
+mientras corriges una posición inválida. **Abrir tablero de análisis** utiliza
+las mismas comprobaciones, conserva una copia de los seis campos del FEN y abre
+una sesión local de movimientos legales. Volver de análisis conserva el tablero
+revisado y sus datos. Consulta [tablero de análisis](ANALYSIS_BOARD.md). La
+evaluación con Stockfish queda pendiente.
 
 ## Comprobaciones
 

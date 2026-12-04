@@ -2,13 +2,14 @@
 
 Implementado: interfaz inglés/español, fotos con cámara Android/iOS, importación, reconocimiento HTTP BoardSnap,
 modo captura/foto y orientación explícitos, revisión editable, datos de partida,
-validación de posición y copia de FEN completo o colocación.
+validación de posición, copia de FEN completo o colocación y tablero de análisis
+con movimientos legales, promociones, navegación y vuelta a la posición original.
 
 Siguientes pasos:
 1. Probar imágenes reales en Android, iOS y web contra el servidor configurado.
 2. Desplegar BoardSnap con HTTPS, CORS, acceso y capacidad configurados.
-3. Añadir el tablero de análisis con movimientos legales e integrar Stockfish usando el FEN validado.
-4. Añadir historial, exportación/análisis y mejoras de uso según necesidades.
+3. Integrar evaluación, mejor jugada y línea principal de Stockfish en el tablero.
+4. Valorar historial persistente de escaneos y otras mejoras de exportación/uso por separado.
 5. Revisar reconocimiento sin conexión y diagramas impresos como trabajo futuro.
 
 El reconocimiento fotográfico sigue siendo experimental. La compatibilidad depende

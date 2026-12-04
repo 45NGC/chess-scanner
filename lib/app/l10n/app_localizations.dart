@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDevelopmentStatus.
   ///
   /// In en, this message translates to:
-  /// **'Photo capture on Android/iOS, image import, position review and full FEN export are available. Stockfish analysis, live scanning and printed diagrams are still pending.'**
+  /// **'Photo capture on Android/iOS, image import, position review, full FEN export and a legal-move analysis board are available. Stockfish evaluation, live scanning and printed diagrams are still pending.'**
   String get homeDevelopmentStatus;
 
   /// No description provided for @homeCameraAction.
@@ -523,6 +523,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Three or more pieces cannot give check at the same time. Review the pieces.'**
   String get positionImpossibleCheckError;
+
+  /// No description provided for @analysisOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open analysis board'**
+  String get analysisOpen;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Position analysis'**
+  String get analysisTitle;
+
+  /// No description provided for @analysisHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'White is at the bottom. Tap a piece, then a marked square to make a legal move.'**
+  String get analysisHelp;
+
+  /// No description provided for @analysisWhiteToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'White to move'**
+  String get analysisWhiteToMove;
+
+  /// No description provided for @analysisBlackToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Black to move'**
+  String get analysisBlackToMove;
+
+  /// No description provided for @analysisCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get analysisCheck;
+
+  /// No description provided for @analysisCheckmate.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate'**
+  String get analysisCheckmate;
+
+  /// No description provided for @analysisStalemate.
+  ///
+  /// In en, this message translates to:
+  /// **'Stalemate'**
+  String get analysisStalemate;
+
+  /// No description provided for @analysisOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to original position'**
+  String get analysisOriginal;
+
+  /// No description provided for @analysisBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous move'**
+  String get analysisBack;
+
+  /// No description provided for @analysisForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Next move'**
+  String get analysisForward;
+
+  /// No description provided for @analysisEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the last move'**
+  String get analysisEnd;
+
+  /// No description provided for @analysisHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get analysisHistory;
+
+  /// No description provided for @analysisNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'No moves yet.'**
+  String get analysisNoMoves;
+
+  /// No description provided for @analysisBranchHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing a move after going back replaces the following moves. Returning to the original position keeps the line available to replay.'**
+  String get analysisBranchHelp;
+
+  /// No description provided for @analysisPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a promotion piece'**
+  String get analysisPromotion;
+
+  /// No description provided for @analysisQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'Queen'**
+  String get analysisQueen;
+
+  /// No description provided for @analysisRook.
+  ///
+  /// In en, this message translates to:
+  /// **'Rook'**
+  String get analysisRook;
+
+  /// No description provided for @analysisBishop.
+  ///
+  /// In en, this message translates to:
+  /// **'Bishop'**
+  String get analysisBishop;
+
+  /// No description provided for @analysisKnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight'**
+  String get analysisKnight;
+
+  /// No description provided for @analysisCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get analysisCancel;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../domain/reviewed_position.dart';
+import '../../analysis/presentation/analysis_page.dart';
 
 /// Metadata stays local. A fresh recognition replaces this form via its key;
 /// piece corrections and failed recognition requests retain the user's choices.
@@ -157,6 +158,17 @@ class _PositionReviewFormState extends State<PositionReviewForm> {
                     const SizedBox(height: 8),
                     SelectableText(fen!, key: const Key('full-fen')),
                 ],
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                    key: const Key('open-analysis'),
+                    onPressed: widget.busy || fen == null ? null : () {
+                        Navigator.of(context).push(MaterialPageRoute<void>(
+                            builder: (_) => AnalysisPage(position: position),
+                        ));
+                    },
+                    icon: const Icon(Icons.analytics_outlined),
+                    label: Text(l.analysisOpen),
+                ),
                 const SizedBox(height: 8),
                 FilledButton.icon(
                     key: const Key('copy-fen'),

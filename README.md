@@ -6,7 +6,9 @@ Flutter client for **BoardSnap**, targeting Android, iOS and web. Take a photo o
 Android/iOS or import a screenshot
 or phone photograph of a virtual chessboard, select its mode and orientation,
 recognize it through the Python server, review/edit every square and copy the
-piece-placement field or a validated full FEN. English and Spanish UI are included.
+piece-placement field or a validated full FEN. Open the reviewed position in an
+analysis board to play legal moves and navigate the line. English and Spanish UI
+are included.
 
 Recognition requires a reachable BoardSnap server and uploads the selected image
 only when you press Recognize. Phone recognition remains experimental. Physical
@@ -35,6 +37,12 @@ castling, en passant and counters. **Copy full FEN** is enabled only after the
 position passes the checks. The separate placement-copy action remains available.
 A failed recognition preserves the previous reviewed position and its metadata.
 See [position review](docs/en/POSITION_REVIEW.md) for defaults and validation limits.
+
+Press **Open analysis board**, tap a piece and a marked destination, then use
+Previous/Next or the move list to navigate. **Return to original position** restores
+the complete reviewed FEN while retaining the line. A new move after going back
+replaces the future moves. Analysis is local and does not change the review.
+See [analysis board](docs/en/ANALYSIS_BOARD.md). Stockfish evaluation remains pending.
 
 The base URL must omit `/v1/recognize`. A missing URL produces a configuration
 error. For an Android emulator on this machine, use `http://10.0.2.2:8000` in debug.
@@ -106,6 +114,8 @@ end-to-end networking must still be tested on Android/iOS and a real browser.
 - `lib/features/scan/data/`: HTTP adapter.
 - `lib/features/scan/domain/`: canonical placement, reviewed position and FEN validation.
 - `lib/features/scan/presentation/`: import, preview, recognition and review.
+- `lib/features/analysis/`: legal moves, analysis line and board screen.
+- `lib/shared/presentation/`: board rendering shared with position review.
 - `test/`: client, widget and opt-in real-service checks.
 
 Documentation: [architecture](docs/en/ARCHITECTURE.md),

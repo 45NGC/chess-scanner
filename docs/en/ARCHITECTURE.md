@@ -10,7 +10,11 @@ features/scan/
   domain/piece_placement.dart      canonical placement decoding/encoding
   domain/reviewed_position.dart    standard-chess draft, checks and six-field FEN
   presentation/scan_page.dart      picker, preview, mode/view controls, review
-  presentation/position_review_form.dart  local metadata, feedback, full FEN copy
+  presentation/position_review_form.dart  local metadata, FEN, analysis entry
+features/analysis/
+  domain/analysis_session.dart     legal moves and one navigable analysis line
+  presentation/analysis_page.dart  board, promotion, status and history controls
+shared/presentation/chess_board.dart  canonical board rendering and highlights
 ```
 
 Image selection uses image_picker/XFile bytes on Android, iOS and web. Android
@@ -25,7 +29,11 @@ are part of this integration. The review board uses canonical a8-to-h1 order.
 Still-photo capture is implemented on Android/iOS. The local review form collects
 FEN metadata and uses the domain validator before exporting. The `chess` package
 supplies attack detection and legal moves on native and web; the domain adds
-explicit material, castling and en passant checks. Stockfish analysis and
+explicit material, castling and en passant checks. AnalysisSession receives an
+immutable validated review and keeps its own rules engine, cursor and move line.
+Undo/redo restores the full game state; a new continuation replaces future moves.
+The analysis route performs no HTTP requests and never writes back into review.
+Stockfish evaluation and
 continuous live scanning remain future work. Camera images default to photo
 mode and are previewed before any explicit upload.
 

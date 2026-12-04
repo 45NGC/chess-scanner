@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../shared/presentation/chess_board.dart';
 import '../data/boardsnap_client.dart';
 import '../data/scan_image_picker.dart';
 import '../domain/piece_placement.dart';
@@ -36,20 +37,6 @@ class _ScanPageState extends State<ScanPage> {
     int _reviewVersion = 0;
     String? _error;
     bool _busy = true;
-    static const _glyphs = {
-        'K': '♔',
-        'Q': '♕',
-        'R': '♖',
-        'B': '♗',
-        'N': '♘',
-        'P': '♙',
-        'k': '♚',
-        'q': '♛',
-        'r': '♜',
-        'b': '♝',
-        'n': '♞',
-        'p': '♟',
-    };
 
     @override
     void initState() {
@@ -218,12 +205,12 @@ class _ScanPageState extends State<ScanPage> {
                     child: Wrap(
                         spacing: 8,
                         runSpacing: 8,
-                        children: ['', ..._glyphs.keys]
+                        children: ['', ...pieceGlyphs.keys]
                             .map(
                                 (p) => OutlinedButton(
                                     onPressed: () => Navigator.pop(context, p),
                                     child: Text(
-                                        p.isEmpty ? l.scanEmpty : '${_glyphs[p]} $p',
+                                        p.isEmpty ? l.scanEmpty : '${pieceGlyphs[p]} $p',
                                         style: const TextStyle(fontSize: 24),
                                     ),
                                 ),
@@ -344,58 +331,10 @@ class _ScanPageState extends State<ScanPage> {
                                     const SizedBox(height: 24),
                                     Text(l.scanReview),
                                     const SizedBox(height: 12),
-                                    GridView.builder(
-                                        shrinkWrap: true,
-                                        physics: const NeverScrollableScrollPhysics(),
-                                        itemCount: 64,
-                                        gridDelegate:
-                                        const SliverGridDelegateWithFixedCrossAxisCount(
-                                            crossAxisCount: 8,
-                                        ),
-                                        itemBuilder: (context, index) {
-                                            final piece = _squares![index];
-                                            final square =
-                                                '${String.fromCharCode(97 + index % 8)}${8 - index ~/ 8}';
-                                            return Semantics(
-                                                label: '$square ${piece.isEmpty ? l.scanEmpty : piece}',
-                                                button: true,
-                                                child: InkWell(
-                                                    key: ValueKey('square-$index'),
-                                                    onTap: _busy ? null : () => _edit(index),
-                                                    child: Container(
-                                                        color: (index ~/ 8 + index % 8).isEven
-                                                            ? const Color(0xfff0d9b5)
-                                                            : const Color(0xffb58863),
-                                                        child: Stack(
-                                                            children: [
-                                                                Center(
-                                                                    child: FittedBox(
-                                                                        child: Text(
-                                                                            _glyphs[piece] ?? '',
-                                                                            style: const TextStyle(
-                                                                                fontSize: 40,
-                                                                                color: Colors.black,
-                                                                            ),
-                                                                        ),
-                                                                    ),
-                                                                ),
-                                                                Positioned(
-                                                                    left: 2,
-                                                                    top: 1,
-                                                                    child: Text(
-                                                                        square,
-                                                                        style: const TextStyle(
-                                                                            fontSize: 9,
-                                                                            color: Colors.black54,
-                                                                        ),
-                                                                    ),
-                                                                ),
-                                                            ],
-                                                        ),
-                                                    ),
-                                                ),
-                                            );
-                                        },
+                                    ChessBoard(
+                                        squares: _squares!,
+                                        emptyLabel: l.scanEmpty,
+                                        onSquareTap: _busy ? null : _edit,
                                     ),
                                     const SizedBox(height: 16),
                                     SelectableText(

@@ -35,8 +35,10 @@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 
 **Copy full FEN** exports all six fields only when validation passes. The separate
 **Copy piece placement** action remains available for the reviewed first field,
-including during corrections to an invalid position. There is no Stockfish launch
-action yet; the validated FEN is ready for that integration.
+including during corrections to an invalid position. **Open analysis board** uses
+the same validation gate, takes a snapshot of all six FEN fields and opens a local
+legal-move session. Returning from analysis preserves the reviewed board and its
+metadata. See [analysis board](ANALYSIS_BOARD.md). Stockfish evaluation remains pending.
 
 ## Validation
 

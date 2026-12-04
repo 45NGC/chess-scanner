@@ -10,7 +10,11 @@ features/scan/
   domain/piece_placement.dart      lectura y generación de colocación canónica
   domain/reviewed_position.dart    borrador, comprobaciones y FEN de seis campos
   presentation/scan_page.dart      selección, vista previa, opciones y revisión
-  presentation/position_review_form.dart  datos locales, errores y copia de FEN
+  presentation/position_review_form.dart  datos locales, FEN y acceso al análisis
+features/analysis/
+  domain/analysis_session.dart     movimientos legales y línea recorrible
+  presentation/analysis_page.dart  tablero, promoción, estado y navegación
+shared/presentation/chess_board.dart  tablero canónico y marcas compartidas
 ```
 
 image_picker proporciona bytes mediante XFile en Android, iOS y web. Al abrir
@@ -24,7 +28,11 @@ etiquetado de piezas de referencia. Hacer fotos está implementado en Android/iO
 El formulario de revisión recoge los datos FEN y llama al validador del dominio
 antes de exportar. La biblioteca `chess` aporta ataques y movimientos legales
 en móvil y web; el dominio añade comprobaciones de material, enroque y captura
-al paso. Stockfish y el escaneo continuo siguen pendientes. Las fotos seleccionan modo fotografía y
+al paso. AnalysisSession recibe una revisión validada e inmutable y mantiene su
+propio motor de reglas, cursor y línea de jugadas. Retroceder/avanzar restaura
+todo el estado; jugar otra continuación sustituye las jugadas posteriores. La
+pantalla de análisis no hace peticiones HTTP ni modifica la revisión.
+La evaluación con Stockfish y el escaneo continuo siguen pendientes. Las fotos seleccionan modo fotografía y
 se previsualizan antes de cualquier envío explícito.
 
 `flutter analyze` y `flutter test` comprueban contrato multipart, errores, tiempos,
