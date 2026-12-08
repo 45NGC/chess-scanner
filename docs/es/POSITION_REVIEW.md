@@ -41,7 +41,7 @@ mientras corriges una posición inválida. **Abrir tablero de análisis** utiliz
 las mismas comprobaciones, conserva una copia de los seis campos del FEN y abre
 una sesión local de movimientos legales. Volver de análisis conserva el tablero
 revisado y sus datos. Consulta [tablero de análisis](ANALYSIS_BOARD.md). La
-evaluación con Stockfish queda pendiente.
+evaluación con Stockfish ya está [integrada](STOCKFISH.md).
 
 ## Comprobaciones
 

@@ -13,6 +13,10 @@ features/scan/
   presentation/position_review_form.dart  datos locales, FEN y acceso al análisis
 features/analysis/
   domain/analysis_session.dart     movimientos legales y línea recorrible
+  data/stockfish_*.dart           adaptadores nativo/web/no compatible
+  domain/engine_evaluation.dart    evaluación para blancas y variante SAN legal
+  domain/stockfish_controller.dart búsquedas limitadas, cancelación y recursos
+  presentation/stockfish_panel.dart ciclo de vida, resultados y reintento
   presentation/analysis_page.dart  tablero, promoción, estado y navegación
 shared/presentation/chess_board.dart  tablero canónico y marcas compartidas
 ```
@@ -32,7 +36,11 @@ al paso. AnalysisSession recibe una revisión validada e inmutable y mantiene su
 propio motor de reglas, cursor y línea de jugadas. Retroceder/avanzar restaura
 todo el estado; jugar otra continuación sustituye las jugadas posteriores. La
 pantalla de análisis no hace peticiones HTTP ni modifica la revisión.
-La evaluación con Stockfish y el escaneo continuo siguen pendientes. Las fotos seleccionan modo fotografía y
+Stockfish se ejecuta localmente mediante una capa UCI separada: motor ligero nativo
+en Android/iOS y worker WASM de un hilo en web. Un controlador serializa búsquedas,
+normaliza puntuaciones a blancas, valida la variante y cierra el motor al salir
+o pasar a segundo plano. La búsqueda no se ejecuta en el isolate de interfaz.
+El escaneo continuo sigue pendiente. Las fotos seleccionan modo fotografía y
 se previsualizan antes de cualquier envío explícito.
 
 `flutter analyze` y `flutter test` comprueban contrato multipart, errores, tiempos,

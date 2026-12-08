@@ -13,6 +13,10 @@ features/scan/
   presentation/position_review_form.dart  local metadata, FEN, analysis entry
 features/analysis/
   domain/analysis_session.dart     legal moves and one navigable analysis line
+  data/stockfish_*.dart           native/web/unsupported transports
+  domain/engine_evaluation.dart    White scores and legal SAN variation
+  domain/stockfish_controller.dart bounded searches, cancellation and ownership
+  presentation/stockfish_panel.dart lifecycle, result display and retry
   presentation/analysis_page.dart  board, promotion, status and history controls
 shared/presentation/chess_board.dart  canonical board rendering and highlights
 ```
@@ -33,8 +37,11 @@ explicit material, castling and en passant checks. AnalysisSession receives an
 immutable validated review and keeps its own rules engine, cursor and move line.
 Undo/redo restores the full game state; a new continuation replaces future moves.
 The analysis route performs no HTTP requests and never writes back into review.
-Stockfish evaluation and
-continuous live scanning remain future work. Camera images default to photo
+Stockfish runs locally through a separate UCI transport: native light engine on
+Android/iOS, single-thread WASM worker on web. A controller serializes searches,
+normalizes scores to White, validates PV moves and closes the engine on exit or
+backgrounding. No engine work runs in the UI isolate. Continuous live scanning
+remains future work. Camera images default to photo
 mode and are previewed before any explicit upload.
 
 Run `flutter analyze` and `flutter test`. Tests cover multipart fields/bytes,

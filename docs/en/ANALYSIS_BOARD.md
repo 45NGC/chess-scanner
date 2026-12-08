@@ -37,7 +37,8 @@ Analysis uses local rules and sends no images, FENs or moves to BoardSnap. It
 leaves the reviewed position unchanged. The back arrow returns to review with
 all corrections and metadata intact. Closing the analysis screen discards its
 session; reopening starts from the reviewed position. There is no persistent
-analysis history, Stockfish evaluation, suggested move or automatic opponent yet.
+analysis history or automatic opponent. Stockfish supplies bounded local evaluation,
+best move and principal variation; see [Stockfish](STOCKFISH.md).
 
 ## Implementation
 
@@ -51,7 +52,8 @@ en passant and counters. Invalid input cannot modify history or bypass legality.
 `features/analysis/presentation/analysis_page.dart` owns selection, promotion and
 navigation controls. `shared/presentation/chess_board.dart` renders the canonical
 board for both review and analysis. Position review enables the route only when
-valid and not busy. No new dependency or change to the HTTP contract is needed.
+valid and not busy. Stockfish adapters and lifecycle control are described in
+[Stockfish](STOCKFISH.md). The BoardSnap HTTP contract is unchanged.
 
 ## Verification
 
@@ -68,4 +70,4 @@ for both colors, all eight promotion choices, mate/stalemate and Black-first SAN
 a phone-sized layout, legal destinations, navigation, promotion cancellation,
 English/Spanish status and absence of extra recognition requests. Existing review
 and scan tests cover the shared board rendering and disabled actions during upload.
-Real-device camera/network checks and Stockfish integration remain separate work.
+Real-device camera/network and native-engine runtime checks remain separate work.

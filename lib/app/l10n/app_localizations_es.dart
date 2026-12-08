@@ -24,7 +24,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeDevelopmentStatus =>
-      'Ya puedes hacer fotos en Android/iOS, importar imágenes, revisar la posición, exportar el FEN y analizar jugadas legales en el tablero. La evaluación con Stockfish, el escaneo en directo y los diagramas impresos siguen pendientes.';
+      'Ya puedes hacer fotos en Android/iOS, importar imágenes, revisar la posición, exportar el FEN y analizar con Stockfish. El escaneo en directo y los diagramas impresos siguen pendientes.';
 
   @override
   String get homeCameraAction => 'Hacer una foto';
@@ -318,4 +318,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get analysisCancel => 'Cancelar';
+
+  @override
+  String get engineStarting => 'Iniciando motor…';
+
+  @override
+  String get engineSearching => 'Analizando posición…';
+
+  @override
+  String get engineComplete => 'Análisis terminado';
+
+  @override
+  String get enginePaused => 'Análisis pausado en segundo plano.';
+
+  @override
+  String get engineNoMoves => 'No hay movimientos legales en esta posición.';
+
+  @override
+  String get engineError =>
+      'Stockfish no pudo terminar. Puedes reintentarlo o seguir moviendo piezas.';
+
+  @override
+  String get engineUnsupported =>
+      'Stockfish está disponible en Android, iOS y web.';
+
+  @override
+  String get engineEvaluation => 'Evaluación';
+
+  @override
+  String get engineBestMove => 'Mejor jugada';
+
+  @override
+  String get engineVariation => 'Variante principal';
+
+  @override
+  String get engineDepth => 'Profundidad';
+
+  @override
+  String get engineRetry => 'Reintentar análisis';
+
+  @override
+  String get engineResources =>
+      'Motor local · 1 hilo de búsqueda · 16 MiB de tabla hash · hasta 2 s por posición. Los valores positivos favorecen a blancas; los negativos, a negras. M indica mate.';
 }

@@ -24,7 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDevelopmentStatus =>
-      'Photo capture on Android/iOS, image import, position review, full FEN export and a legal-move analysis board are available. Stockfish evaluation, live scanning and printed diagrams are still pending.';
+      'Photo capture on Android/iOS, image import, position review, FEN export and Stockfish analysis are available. Live scanning and printed diagrams are still pending.';
 
   @override
   String get homeCameraAction => 'Take a photo';
@@ -315,4 +315,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get analysisCancel => 'Cancel';
+
+  @override
+  String get engineStarting => 'Starting engine…';
+
+  @override
+  String get engineSearching => 'Analysing position…';
+
+  @override
+  String get engineComplete => 'Analysis complete';
+
+  @override
+  String get enginePaused => 'Analysis paused in the background.';
+
+  @override
+  String get engineNoMoves => 'No legal moves in this position.';
+
+  @override
+  String get engineError =>
+      'Stockfish could not finish. You can retry or continue moving pieces.';
+
+  @override
+  String get engineUnsupported =>
+      'Stockfish is available on Android, iOS and web.';
+
+  @override
+  String get engineEvaluation => 'Evaluation';
+
+  @override
+  String get engineBestMove => 'Best move';
+
+  @override
+  String get engineVariation => 'Principal variation';
+
+  @override
+  String get engineDepth => 'Depth';
+
+  @override
+  String get engineRetry => 'Retry analysis';
+
+  @override
+  String get engineResources =>
+      'Local engine · 1 search thread · 16 MiB hash · up to 2 s per position. Positive values favour White; negative values favour Black. M indicates mate.';
 }

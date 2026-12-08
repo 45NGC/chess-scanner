@@ -3,12 +3,13 @@
 Implemented: English/Spanish shell, Android/iOS still-photo capture, image import, BoardSnap HTTP recognition,
 explicit screenshot/photo mode and orientation, editable position, local game metadata,
 position validation, full FEN/placement copy and a legal-move analysis board
-with promotions, undo/redo and return to the original position.
+with promotions, undo/redo and return to the original position, plus bounded local
+Stockfish evaluation, best move and principal variation.
 
 Next:
 1. Test real images on Android, iOS and web against the configured backend.
 2. Deploy BoardSnap with HTTPS, CORS, access controls and capacity limits.
-3. Integrate Stockfish evaluation, best move and main line with the analysis board.
+3. Verify Stockfish runtime and lifecycle on physical Android/iOS devices and target browsers.
 4. Consider persistent scan history and further export/UX improvements separately.
 5. Revisit offline inference and printed diagrams as separate future work.
 

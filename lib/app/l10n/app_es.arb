@@ -4,7 +4,7 @@
   "homeHeadline": "Escanea una posición de ajedrez",
   "homeDescription": "Haz una foto de un tablero virtual o elige una imagen guardada. Reconoce la posición con BoardSnap y revisa las piezas.",
   "homePrivacyDescription": "El reconocimiento necesita conexión y envía la imagen seleccionada al servidor BoardSnap configurado.",
-  "homeDevelopmentStatus": "Ya puedes hacer fotos en Android/iOS, importar imágenes, revisar la posición, exportar el FEN y analizar jugadas legales en el tablero. La evaluación con Stockfish, el escaneo en directo y los diagramas impresos siguen pendientes.",
+  "homeDevelopmentStatus": "Ya puedes hacer fotos en Android/iOS, importar imágenes, revisar la posición, exportar el FEN y analizar con Stockfish. El escaneo en directo y los diagramas impresos siguen pendientes.",
   "homeCameraAction": "Hacer una foto",
   "homeImportAction": "Elegir imagen",
   "homeNextStep": "Haz una foto o elige una imagen, indica qué color está abajo y reconoce y revisa la posición.",
@@ -91,5 +91,18 @@
   "analysisRook": "Torre",
   "analysisBishop": "Alfil",
   "analysisKnight": "Caballo",
-  "analysisCancel": "Cancelar"
+  "analysisCancel": "Cancelar",
+  "engineStarting": "Iniciando motor…",
+  "engineSearching": "Analizando posición…",
+  "engineComplete": "Análisis terminado",
+  "enginePaused": "Análisis pausado en segundo plano.",
+  "engineNoMoves": "No hay movimientos legales en esta posición.",
+  "engineError": "Stockfish no pudo terminar. Puedes reintentarlo o seguir moviendo piezas.",
+  "engineUnsupported": "Stockfish está disponible en Android, iOS y web.",
+  "engineEvaluation": "Evaluación",
+  "engineBestMove": "Mejor jugada",
+  "engineVariation": "Variante principal",
+  "engineDepth": "Profundidad",
+  "engineRetry": "Reintentar análisis",
+  "engineResources": "Motor local · 1 hilo de búsqueda · 16 MiB de tabla hash · hasta 2 s por posición. Los valores positivos favorecen a blancas; los negativos, a negras. M indica mate."
 }

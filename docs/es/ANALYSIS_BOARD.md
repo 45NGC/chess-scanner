@@ -38,7 +38,8 @@ El análisis usa reglas locales y no envía imágenes, FEN ni jugadas a BoardSna
 Conserva la posición revisada. La flecha de volver regresa a la revisión con las
 correcciones y datos intactos. Cerrar la pantalla descarta la sesión de análisis;
 abrirla otra vez comienza en la posición revisada. No hay historial persistente de
-análisis, evaluación Stockfish, jugada sugerida ni rival automático todavía.
+análisis ni rival automático. Stockfish aporta evaluación local acotada, mejor
+jugada y variante principal; consulta [Stockfish](STOCKFISH.md).
 
 ## Implementación
 
@@ -52,7 +53,8 @@ y contadores. Una entrada inválida no puede modificar el historial ni saltar re
 `features/analysis/presentation/analysis_page.dart` gestiona selección, promoción y
 navegación. `shared/presentation/chess_board.dart` dibuja el tablero canónico tanto
 en revisión como en análisis. La revisión activa el acceso solo si la posición es
-válida y no está procesándose. No se necesitan nuevas dependencias ni cambios HTTP.
+válida y no está procesándose. Los adaptadores Stockfish y su ciclo de vida se
+describen en [Stockfish](STOCKFISH.md). El contrato HTTP BoardSnap no cambia.
 
 ## Pruebas
 
@@ -70,4 +72,4 @@ conservación de sus datos, una pantalla de tamaño teléfono, destinos legales,
 navegación, cancelación de promoción, mensajes inglés/español y ausencia de nuevas
 peticiones de reconocimiento. Las pruebas existentes de revisión y escaneo cubren
 el tablero compartido y las acciones bloqueadas durante el envío. Probar cámara/red
-en un dispositivo físico e integrar Stockfish siguen siendo tareas separadas.
+en un dispositivo físico y verificar el motor nativo siguen siendo tareas separadas.

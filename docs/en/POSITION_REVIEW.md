@@ -38,7 +38,7 @@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
 including during corrections to an invalid position. **Open analysis board** uses
 the same validation gate, takes a snapshot of all six FEN fields and opens a local
 legal-move session. Returning from analysis preserves the reviewed board and its
-metadata. See [analysis board](ANALYSIS_BOARD.md). Stockfish evaluation remains pending.
+metadata. See [analysis board](ANALYSIS_BOARD.md). The analysis board now includes [Stockfish evaluation](STOCKFISH.md).
 
 ## Validation
 

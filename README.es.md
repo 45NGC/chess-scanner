@@ -44,7 +44,8 @@ Anterior/Siguiente o la lista de jugadas para navegar. **Volver a la posición
 original** restaura el FEN revisado completo y conserva la línea. Jugar desde atrás
 sustituye las jugadas posteriores. El análisis es local y no modifica la revisión.
 Consulta [tablero de análisis](docs/es/ANALYSIS_BOARD.md). La evaluación con
-Stockfish queda pendiente.
+Stockfish muestra automáticamente evaluación, mejor jugada y variante principal
+de la posición actual. Consulta [integración Stockfish](docs/es/STOCKFISH.md).
 
 La URL base no debe incluir `/v1/recognize`. Si falta, se muestra un error de
 configuración. En el emulador Android usa `http://10.0.2.2:8000` en debug. En un

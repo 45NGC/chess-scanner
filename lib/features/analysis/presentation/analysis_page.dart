@@ -4,10 +4,14 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../shared/presentation/chess_board.dart';
 import '../../scan/domain/reviewed_position.dart';
 import '../domain/analysis_session.dart';
+import '../domain/engine_evaluation.dart';
+import '../data/uci_transport.dart';
+import 'stockfish_panel.dart';
 
 class AnalysisPage extends StatefulWidget {
-    const AnalysisPage({super.key, required this.position});
+    const AnalysisPage({super.key, required this.position, this.engineFactory});
     final ReviewedPosition position;
+    final UciTransport Function()? engineFactory;
 
     @override
     State<AnalysisPage> createState() => _AnalysisPageState();
@@ -115,7 +119,8 @@ class _AnalysisPageState extends State<AnalysisPage> {
                                 Semantics(liveRegion: true,
                                     child: Text(status, key: const Key('analysis-status'),
                                         style: Theme.of(context).textTheme.titleMedium)),
-                                const SizedBox(height: 12),
+                                StockfishPanel(position: EnginePosition.fromSession(_session),
+                                    createTransport: widget.engineFactory),
                                 ChessBoard(
                                     squares: _session.squares,
                                     emptyLabel: l.scanEmpty,

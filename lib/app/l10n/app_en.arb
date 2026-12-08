@@ -4,7 +4,7 @@
   "homeHeadline": "Scan a chess position",
   "homeDescription": "Take a photo of a virtual chessboard or choose an existing image. Recognize the position with BoardSnap and review the pieces.",
   "homePrivacyDescription": "Recognition requires an internet connection and sends the selected image to your configured BoardSnap server.",
-  "homeDevelopmentStatus": "Photo capture on Android/iOS, image import, position review, full FEN export and a legal-move analysis board are available. Stockfish evaluation, live scanning and printed diagrams are still pending.",
+  "homeDevelopmentStatus": "Photo capture on Android/iOS, image import, position review, FEN export and Stockfish analysis are available. Live scanning and printed diagrams are still pending.",
   "homeCameraAction": "Take a photo",
   "homeImportAction": "Choose image",
   "homeNextStep": "Take a photo or choose an image, indicate which side is at the bottom, then recognize and review the position.",
@@ -91,5 +91,18 @@
   "analysisRook": "Rook",
   "analysisBishop": "Bishop",
   "analysisKnight": "Knight",
-  "analysisCancel": "Cancel"
+  "analysisCancel": "Cancel",
+  "engineStarting": "Starting engine…",
+  "engineSearching": "Analysing position…",
+  "engineComplete": "Analysis complete",
+  "enginePaused": "Analysis paused in the background.",
+  "engineNoMoves": "No legal moves in this position.",
+  "engineError": "Stockfish could not finish. You can retry or continue moving pieces.",
+  "engineUnsupported": "Stockfish is available on Android, iOS and web.",
+  "engineEvaluation": "Evaluation",
+  "engineBestMove": "Best move",
+  "engineVariation": "Principal variation",
+  "engineDepth": "Depth",
+  "engineRetry": "Retry analysis",
+  "engineResources": "Local engine · 1 search thread · 16 MiB hash · up to 2 s per position. Positive values favour White; negative values favour Black. M indicates mate."
 }

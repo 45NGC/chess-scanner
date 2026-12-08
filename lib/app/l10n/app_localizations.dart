@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeDevelopmentStatus.
   ///
   /// In en, this message translates to:
-  /// **'Photo capture on Android/iOS, image import, position review, full FEN export and a legal-move analysis board are available. Stockfish evaluation, live scanning and printed diagrams are still pending.'**
+  /// **'Photo capture on Android/iOS, image import, position review, FEN export and Stockfish analysis are available. Live scanning and printed diagrams are still pending.'**
   String get homeDevelopmentStatus;
 
   /// No description provided for @homeCameraAction.
@@ -649,6 +649,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get analysisCancel;
+
+  /// No description provided for @engineStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting engine…'**
+  String get engineStarting;
+
+  /// No description provided for @engineSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysing position…'**
+  String get engineSearching;
+
+  /// No description provided for @engineComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis complete'**
+  String get engineComplete;
+
+  /// No description provided for @enginePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis paused in the background.'**
+  String get enginePaused;
+
+  /// No description provided for @engineNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'No legal moves in this position.'**
+  String get engineNoMoves;
+
+  /// No description provided for @engineError.
+  ///
+  /// In en, this message translates to:
+  /// **'Stockfish could not finish. You can retry or continue moving pieces.'**
+  String get engineError;
+
+  /// No description provided for @engineUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Stockfish is available on Android, iOS and web.'**
+  String get engineUnsupported;
+
+  /// No description provided for @engineEvaluation.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation'**
+  String get engineEvaluation;
+
+  /// No description provided for @engineBestMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Best move'**
+  String get engineBestMove;
+
+  /// No description provided for @engineVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal variation'**
+  String get engineVariation;
+
+  /// No description provided for @engineDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth'**
+  String get engineDepth;
+
+  /// No description provided for @engineRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry analysis'**
+  String get engineRetry;
+
+  /// No description provided for @engineResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Local engine · 1 search thread · 16 MiB hash · up to 2 s per position. Positive values favour White; negative values favour Black. M indicates mate.'**
+  String get engineResources;
 }
 
 class _AppLocalizationsDelegate

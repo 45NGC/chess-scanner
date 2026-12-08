@@ -42,7 +42,8 @@ Press **Open analysis board**, tap a piece and a marked destination, then use
 Previous/Next or the move list to navigate. **Return to original position** restores
 the complete reviewed FEN while retaining the line. A new move after going back
 replaces the future moves. Analysis is local and does not change the review.
-See [analysis board](docs/en/ANALYSIS_BOARD.md). Stockfish evaluation remains pending.
+See [analysis board](docs/en/ANALYSIS_BOARD.md). Stockfish automatically displays evaluation, best move and principal variation for
+the displayed position. See [Stockfish integration](docs/en/STOCKFISH.md).
 
 The base URL must omit `/v1/recognize`. A missing URL produces a configuration
 error. For an Android emulator on this machine, use `http://10.0.2.2:8000` in debug.
