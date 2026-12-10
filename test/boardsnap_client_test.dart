@@ -90,6 +90,22 @@ void main() {
         }
         );
     }
+    for (final (status, error) in [
+        (429, 'SERVICE_BUSY'),
+        (503, 'SERVICE_BUSY'),
+        (502, 'PROCESSING_FAILED'),
+        (504, 'TIMEOUT'),
+    ]) {
+        test('proxy status $status is understandable without a JSON body', () async {
+            final c = BoardSnapClient(
+                baseUrl: 'https://example.test',
+                clientFactory: () => MockClient(
+                    (_) async => http.Response('<html>upstream unavailable</html>', status),
+                ),
+            );
+            await expectLater(recognize(c), throwsA(code(error)));
+        });
+    }
     test('missing configuration is reported before upload', () async {
         await expectLater(
             recognize(BoardSnapClient(baseUrl: '')),

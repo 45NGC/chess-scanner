@@ -17,3 +17,5 @@ Photographic recognition remains experimental. Compatibility depends on the
 server model and measured conditions; adding the Flutter client does not improve
 recognition accuracy. Do not claim native mobile or unseen-style coverage without
 verification. Keep corrections local unless the user explicitly requests upload.
+
+Docker/HTTPS deployment preparation and Flutter production configuration are documented in [the server guide](SERVER.md). Public hosting, DNS, a real URL and phone checks remain pending.

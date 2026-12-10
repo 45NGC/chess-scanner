@@ -114,6 +114,17 @@ class BoardSnapClient {
             }
             body.add(chunk);
         }
+        // Proxies can return HTML or plain text before the ASGI app runs.
+        // A busy service is retryable; never retry the image upload silently.
+        if ([429, 503].contains(streamed.statusCode)) {
+            throw const BoardSnapException('SERVICE_BUSY');
+        }
+        if (streamed.statusCode == 502) {
+            throw const BoardSnapException('PROCESSING_FAILED');
+        }
+        if (streamed.statusCode == 504) {
+            throw const BoardSnapException('TIMEOUT');
+        }
         final dynamic data = jsonDecode(utf8.decode(body.takeBytes()));
         if (streamed.statusCode == 200 &&
             data is Map<String, dynamic> &&

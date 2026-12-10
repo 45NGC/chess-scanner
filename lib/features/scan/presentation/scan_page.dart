@@ -186,6 +186,7 @@ class _ScanPageState extends State<ScanPage> {
         'BOARD_NOT_FOUND' => l.scanBoardNotFound,
         'INVALID_IMAGE' || 'UNSUPPORTED_IMAGE' => l.scanImageError,
         'PAYLOAD_TOO_LARGE' => l.scanSizeError,
+        'SERVICE_BUSY' => l.scanServiceBusy,
         'TIMEOUT' => l.scanTimeout,
         'NETWORK' => l.scanNetworkError,
         'INVALID_RESPONSE' => l.scanResponseError,

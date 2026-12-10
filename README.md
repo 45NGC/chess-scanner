@@ -1,5 +1,7 @@
 # Chess Scanner
 
+Remote HTTPS deployment and phone build configuration: [server guide](docs/en/SERVER.md). Infrastructure and the real production URL are still pending.
+
 English | [Español](README.es.md)
 
 Flutter client for **BoardSnap**, targeting Android, iOS and web. Take a photo on

@@ -31,6 +31,7 @@
   "scanBoardNotFound": "No se encontró un tablero completo compatible. Prueba con una imagen más clara que muestre todo el tablero.",
   "scanImageError": "No se pudo procesar la imagen. Elige un PNG o JPEG válido con un tablero virtual completo.",
   "scanSizeError": "La imagen supera los 20 MiB. Elige una imagen más pequeña.",
+  "scanServiceBusy": "BoardSnap está ocupado. Espera un momento y vuelve a intentarlo.",
   "scanTimeout": "El servidor ha tardado demasiado. Vuelve a intentarlo.",
   "scanNetworkError": "No se pudo conectar con BoardSnap. Comprueba la conexión y la dirección del servidor y vuelve a intentarlo.",
   "scanResponseError": "BoardSnap devolvió una respuesta inesperada. Comprueba que el servidor utiliza el contrato compatible.",

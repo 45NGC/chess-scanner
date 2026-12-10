@@ -113,6 +113,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La imagen supera los 20 MiB. Elige una imagen más pequeña.';
 
   @override
+  String get scanServiceBusy =>
+      'BoardSnap está ocupado. Espera un momento y vuelve a intentarlo.';
+
+  @override
   String get scanTimeout =>
       'El servidor ha tardado demasiado. Vuelve a intentarlo.';
 

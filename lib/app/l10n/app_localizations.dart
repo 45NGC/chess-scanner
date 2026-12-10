@@ -284,6 +284,12 @@ abstract class AppLocalizations {
   /// **'The image exceeds 20 MiB. Choose a smaller image.'**
   String get scanSizeError;
 
+  /// No description provided for @scanServiceBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'BoardSnap is busy. Wait a moment and try again.'**
+  String get scanServiceBusy;
+
   /// No description provided for @scanTimeout.
   ///
   /// In en, this message translates to:

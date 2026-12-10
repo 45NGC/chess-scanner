@@ -1,5 +1,7 @@
 # Chess Scanner
 
+Despliegue HTTPS y configuración para el teléfono: [guía del servidor](docs/es/SERVER.md). Todavía quedan el alojamiento y la URL real de producción.
+
 [English](README.md) | Español
 
 Cliente Flutter de **BoardSnap** para Android, iOS y web. Permite hacer una foto

@@ -31,6 +31,7 @@
   "scanBoardNotFound": "No supported complete board was found. Try a clearer image with the whole board visible.",
   "scanImageError": "The image could not be processed. Choose a valid PNG or JPEG with a complete virtual board.",
   "scanSizeError": "The image exceeds 20 MiB. Choose a smaller image.",
+  "scanServiceBusy": "BoardSnap is busy. Wait a moment and try again.",
   "scanTimeout": "The server took too long. Try again.",
   "scanNetworkError": "Could not reach BoardSnap. Check your connection and server address, then try again.",
   "scanResponseError": "BoardSnap returned an unexpected response. Check that the server uses the supported contract.",
